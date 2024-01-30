@@ -1,0 +1,97 @@
+#---------------------          JATAP! by Liu,Yue       -----------------------#
+        ###############################################################
+        #      _____   ______   ________  ______   _______   __       #
+        #     /     | /      \ /        |/      \ /       \ /  |      #
+        #     $$$$$ |/$$$$$$  |$$$$$$$$//$$$$$$  |$$$$$$$  |$$ |      #
+        #        $$ |$$ |__$$ |   $$ |  $$ |__$$ |$$ |__$$ |$$ |      #
+        #    __  $$ |$$    $$ |   $$ |  $$    $$ |$$    $$/  $$|      #
+        #   /  | $$ |$$$$$$$$ |   $$ |  $$$$$$$$ |$$$$$$$/   $$/      #
+        #  $$ \__$$ |$$ |  $$ |   $$ |  $$ |  $$ |$$ |       __       #
+        #  $$    $$/ $$ |  $$ |   $$ |  $$ |  $$ |$$ |      /  |      #
+        #   $$$$$$/  $$/   $$/    $$/   $$/   $$/ $$/       $$/       #
+        #                                                             #
+        #        JATAP! - Just AnoTher ednA Pipeline! (Versin 0.0)    #
+        #            Author:        Liu, Yue                          #
+        #            E-mail:    liuyue9312@sjtu.edu.cn                #
+        #                         22, Jan, 2024                       #
+        ###############################################################
+#-----------------       Welcome to a Easier World       ----------------------#
+# path or URL to sample sheet (TSV format, columns: sample, condition, ...)
+# Currently ignored
+# samples: ./config/samples.csv 
+
+# path for generating results
+# !!!! DON'T FORGET "/" in the end !!!
+output_folder: results/
+
+# Choose the type of representative sequences
+# Available types are otu, zotu, asv
+rep_seq: otu
+
+# ============================================================================ #
+#                               General Setting                                #
+# ============================================================================ #
+#---------------------      Wrapper Domain  ----------------------#
+#######         Set the domian for snake make wrappers     ########
+
+## Jihu gitlab, useful in China, 
+## Thanks to 恩喜玛生物@zhihu.com
+## https://zhuanlan.zhihu.com/p/629739120
+DOMAIN: "https://jihulab.com/BioQuest/snakemake-wrappers/raw/"  
+
+## or leave empty for original github repo
+## DOMAIN: ""
+
+#---------------------        Primers       ----------------------#
+# Mifish-U 
+F_ADAPTER: GTGTCGGTAAAACTCGTGCCAGC
+R_ADAPTER: CATAGTGGGGTATCTAATCCCAGTTTG
+
+# ============================================================================ #
+#                                     Vsearch                                  #
+# ============================================================================ #
+Vsearch:
+  #---------------------  Quality filtering ----------------------#
+  quality_filter:
+    # Discard reads with > E total expected errors for all 
+    # bases in the read after any truncation options have been applied.
+    # https://www.drive5.com/usearch/manual/exp_errs.html
+    # default: 0.5 (Torbjørn's VSEARCH pipeline)
+    fastq_maxee: 0.5
+    # Production length by mifish ~= 200
+    fastq_minlen: 175
+    fastq_maxlen: 225
+    # Maybe useless, some sequence have been removed by fastp
+    fastq_maxns: 0
+  derep_by_sample:
+    # To define wheather considering both strands for nucleotide data
+    # when clustering
+    # (https://forum.biobakery.org/t/specifying-strands-in-usearch-within-shortbred-quantify/2659/2)
+    # default: both
+    strand: both
+  derep_all:
+    # minimum abundance for output from dereplication
+    # default: 2 (Torbjørn's VSEARCH pipeline)
+    minuniquesize: 2
+    strand: both
+  pre_cluster:
+    # reject if identity lower, accepted values: 0-1.0, 
+    # default:0.98 
+    # Ref: Persinalbio Ltd.(http://www.personalbio.cn/) & Torbjørn's VSEARCH pipeline
+    # I don't think this one need to be modified on any occasion
+    cluster_level: 0.98 
+    strand: both
+  cluster:
+    # reject if identity lower, accepted values: 0-1.0, 
+    # default:0.97 
+    # Ref: Persinalbio Ltd.(http://www.personalbio.cn/) & Torbjørn's VSEARCH pipeline
+    # This is the so called "similarity of OTUs" on certain conditions
+    # adjust to any value you want, 1 - 100% similarity OTUs
+    cluster_level: 0.97 
+    strand: both
+    
+
+
+
+# TODO: 引物在切除后还存在？？
+# TODO: Reference Chimera detection? 没有库怎么搞？
