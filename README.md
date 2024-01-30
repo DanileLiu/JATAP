@@ -71,4 +71,4 @@ All intermediate files generated during analysis will be saved under the `output
 * [Taxonomy prediction is <50% accurate for 16S V4 sequences](https://peerj.com/articles/4652/)
 
 
-<img src="/logo/Logo_Long.png" align="center" alt="" width="800" height = 180/>
+<img src="/logo/Logo_Long.png" align="center" alt="" width="800" height = 200/>
