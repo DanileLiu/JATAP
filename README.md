@@ -101,5 +101,4 @@ A recommandation process of using ASV generating pipeline follows a 2 step proce
 3. [DADA2 official tutorial](https://benjjneb.github.io/dada2/tutorial.html)
 4. [OtagoCarpentries's 5 Day eDNA workshop](https://otagocarpentries.github.io/bioinformatics-spring-school-2020/)
 
-
 <img src="/logo/Logo_Long.png" align="center" alt="" width="800" height = 190/>
