@@ -10,15 +10,19 @@
         #  $$    $$/ $$ |  $$ |   $$ |  $$ |  $$ |$$ |      /  |      #
         #   $$$$$$/  $$/   $$/    $$/   $$/   $$/ $$/       $$/       #
         #                                                             #
-        #        JATAP! - Just AnoTher ednA Pipeline! (Versin 0.0)    #
+        #        JATAP! - Just AnoTher ednA Pipeline! (Versin 0.2)    #
         #            Author:        Liu, Yue                          #
         #            E-mail:    liuyue9312@sjtu.edu.cn                #
         #                         22, Jan, 2024                       #
         ###############################################################
 #-----------------       Welcome to a Easier World       ----------------------#
+
+# ============================================================================ #
+#                           Mission information                                #
+# ============================================================================ #
+
 # path or URL to sample sheet (TSV format, columns: sample, condition, ...)
-# Currently ignored
-# samples: ./config/samples.csv 
+# samples: ./config/samples.csv
 
 # path for generating results
 # !!!! DON'T FORGET "/" in the end !!!
@@ -26,7 +30,22 @@ output_folder: results/
 
 # Choose the type of representative sequences
 # Available types are otu, zotu, asv
-rep_seq: otu
+rep_seq: zotu
+
+# PreCheck for DADA2?
+# Only works when rep_seq = asv
+# If set to true, do pre-check of sequences quality by DADA2
+# !!! NOTE: In a first run of DADA2 asv, set to true and looking at the 
+# resulting plot, 
+# Then adjust the `truncLen` in DADA2 section below 
+# and rerun with False
+# If in doubt, check https://benjjneb.github.io/dada2/tutorial.html#inspect-read-quality-profiles
+asv_pre_check: False
+
+#---------------------        Primers       ----------------------#
+# Mifish-U 
+F_ADAPTER: GTGTCGGTAAAACTCGTGCCAGC
+R_ADAPTER: CATAGTGGGGTATCTAATCCCAGTTTG
 
 # ============================================================================ #
 #                               General Setting                                #
@@ -42,16 +61,11 @@ DOMAIN: "https://jihulab.com/BioQuest/snakemake-wrappers/raw/"
 ## or leave empty for original github repo
 ## DOMAIN: ""
 
-#---------------------        Primers       ----------------------#
-# Mifish-U 
-F_ADAPTER: GTGTCGGTAAAACTCGTGCCAGC
-R_ADAPTER: CATAGTGGGGTATCTAATCCCAGTTTG
-
 # ============================================================================ #
 #                                     Vsearch                                  #
 # ============================================================================ #
 Vsearch:
-  #---------------------  Quality filtering ----------------------#
+  #--------------  Quality filter, works for both OTU and ZOTU ---------------#
   quality_filter:
     # Discard reads with > E total expected errors for all 
     # bases in the read after any truncation options have been applied.
@@ -74,11 +88,13 @@ Vsearch:
     # default: 2 (Torbjørn's VSEARCH pipeline)
     minuniquesize: 2
     strand: both
+
+  #--------------  Quality filter, works for only for OTU -----------------#
   pre_cluster:
     # reject if identity lower, accepted values: 0-1.0, 
     # default:0.98 
     # Ref: Persinalbio Ltd.(http://www.personalbio.cn/) & Torbjørn's VSEARCH pipeline
-    # I don't think this one need to be modified on any occasion
+    # I think this one need NOT to be modified on any occasion
     cluster_level: 0.98 
     strand: both
   cluster:
@@ -89,7 +105,17 @@ Vsearch:
     # adjust to any value you want, 1 - 100% similarity OTUs
     cluster_level: 0.97 
     strand: both
-    
+
+# ============================================================================ #
+#                                     DADA2                                    #
+# ============================================================================ #
+DADA:
+  filter-trim:
+    # Set the number of kept bases in forward and reverse reads
+    truncLen: [175,175]
+    # Set the maximum expected errors tolerated in filtered reads
+    # defult: 2 for both foward and reverse
+    maxEE: 1
 
 
 

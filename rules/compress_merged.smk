@@ -9,7 +9,7 @@
 #  $$    $$/ $$ |  $$ |   $$ |  $$ |  $$ |$$ |      /  |      #
 #   $$$$$$/  $$/   $$/    $$/   $$/   $$/ $$/       $$/       #
 #                                                             #
-#        JATAP! - Just AnoTher ednA Pipeline! (Versin 0.0)    #
+#        JATAP! - Just AnoTher ednA Pipeline! (Versin 0.2)    #
 #            Author:        Liu, Yue                          #
 #            E-mail:    liuyue9312@sjtu.edu.cn                #
 #                         22, Jan, 2024                       #
