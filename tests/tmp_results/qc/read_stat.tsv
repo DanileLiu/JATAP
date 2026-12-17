@@ -1,0 +1,5 @@
+library_id	sample_id	category	raw	cutadapt	merged	filtered	nonchimeric	mapped
+LIB01	ST01	treatment	97	94	94	94	94	93
+LIB02	ST01	treatment	65	62	62	62	62	62
+LIB_POS	POS01	positive	28	25	25	25	25	25
+LIB_NEG	NEG01	negative	17	14	14	14	14	14

@@ -1,0 +1,16 @@
+H	0	170	100.0	+	0	0	=	LIB01.1;sample=LIB01;size=25	ZOTU_1;size=47
+H	3	170	100.0	+	0	0	=	LIB01.2;sample=LIB01;size=15	ZOTU_4;size=29
+H	2	170	100.0	+	0	0	=	LIB01.3;sample=LIB01;size=15	ZOTU_3;size=33
+H	6	170	100.0	+	0	0	=	LIB01.4;sample=LIB01;size=12	ZOTU_7;size=12
+H	4	170	100.0	+	0	0	=	LIB01.5;sample=LIB01;size=10	ZOTU_5;size=20
+H	1	170	100.0	+	0	0	=	LIB01.6;sample=LIB01;size=8	ZOTU_2;size=39
+N	*	*	*	.	*	*	*	LIB01.8;sample=LIB01;size=1	*
+H	5	170	100.0	+	0	0	=	LIB01.7;sample=LIB01;size=8	ZOTU_6;size=14
+H	0	170	100.0	+	0	0	=	LIB02.1;sample=LIB02;size=22	ZOTU_1;size=47
+H	3	170	100.0	+	0	0	=	LIB02.2;sample=LIB02;size=14	ZOTU_4;size=29
+H	4	170	100.0	+	0	0	=	LIB02.3;sample=LIB02;size=10	ZOTU_5;size=20
+H	2	170	100.0	+	0	0	=	LIB02.4;sample=LIB02;size=10	ZOTU_3;size=33
+H	1	170	100.0	+	0	0	=	LIB02.5;sample=LIB02;size=6	ZOTU_2;size=39
+H	1	170	100.0	+	0	0	=	LIB_POS.1;sample=LIB_POS;size=25	ZOTU_2;size=39
+H	2	170	100.0	+	0	0	=	LIB_NEG.1;sample=LIB_NEG;size=8	ZOTU_3;size=33
+H	5	170	100.0	+	0	0	=	LIB_NEG.2;sample=LIB_NEG;size=6	ZOTU_6;size=14

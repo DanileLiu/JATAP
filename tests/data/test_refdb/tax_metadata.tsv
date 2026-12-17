@@ -1,0 +1,10 @@
+accession	species_id	species_name	genus	family
+ACC_LCR	SP001	Larimichthys crocea	Larimichthys	Sciaenidae
+ACC_LPO	SP002	Larimichthys polyactis	Larimichthys	Sciaenidae
+ACC_PMA	SP003	Pagrus major	Pagrus	Sparidae
+ACC_PAU	SP004	Pagrus auratus	Pagrus	Sparidae
+ACC_PSP	SP005	Pagrus sp.	Pagrus	Sparidae
+ACC_SSC	SP006	Sebastes schlegelii	Sebastes	Sebastidae
+ACC_SKO	SP007	Sebastes koreanus	Sebastes	Sebastidae
+ACC_CCA	SP008	Cyprinus carpio	Cyprinus	Cyprinidae
+ACC_LKA	SP009	Lutjanus kasmira	Lutjanus	Lutjanidae

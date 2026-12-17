@@ -1,0 +1,39 @@
+samples_table: "tests/data/samples.tsv"
+output_folder: "tests/tmp_results"
+
+primers:
+  MiFish-U:
+    forward: "GTCGGTAAAACTCGTGCCAGC"
+    reverse: "CATAGTGGGGTATCTAATCCCAGTTTG"
+
+cutadapt:
+  max_error_rate: 0.15
+  quality_cutoff: 20
+  min_length: 50
+  discard_untrimmed: true
+  threads: 2
+
+zotu:
+  fastq_minovlen: 10
+  fastq_maxdiffs: 10
+  fastq_maxee: 1.0
+  fastq_minlen: 140
+  fastq_maxlen: 225
+  fastq_maxns: 0
+  unoise_minsize: 4
+  unoise_alpha: 2.0
+  map_id: 0.97
+  threads: 2
+
+taxonomy:
+  refdb_dir: "tests/data/test_refdb"
+  min_qcovs: 80.0
+  define_species_pident: 99.0
+  define_genus_pident: 95.0
+  evalue: 1e-5
+  max_target_seqs: 200
+  threads: 2
+
+phylogeny:
+  enabled: true
+  threads: 2

@@ -1,0 +1,14 @@
+S	0	170	*	*	*	*	*	LIB01.1;sample=LIB01;size=47	*
+S	1	170	*	*	*	*	*	LIB01.6;sample=LIB01;size=39	*
+S	2	170	*	*	*	*	*	LIB01.3;sample=LIB01;size=33	*
+S	3	170	*	*	*	*	*	LIB01.2;sample=LIB01;size=29	*
+S	4	170	*	*	*	*	*	LIB01.5;sample=LIB01;size=20	*
+S	5	170	*	*	*	*	*	LIB01.7;sample=LIB01;size=14	*
+S	6	170	*	*	*	*	*	LIB01.4;sample=LIB01;size=12	*
+C	0	47	*	*	*	*	*	LIB01.1;sample=LIB01;size=47	*
+C	1	39	*	*	*	*	*	LIB01.6;sample=LIB01;size=39	*
+C	2	33	*	*	*	*	*	LIB01.3;sample=LIB01;size=33	*
+C	3	29	*	*	*	*	*	LIB01.2;sample=LIB01;size=29	*
+C	4	20	*	*	*	*	*	LIB01.5;sample=LIB01;size=20	*
+C	5	14	*	*	*	*	*	LIB01.7;sample=LIB01;size=14	*
+C	6	12	*	*	*	*	*	LIB01.4;sample=LIB01;size=12	*

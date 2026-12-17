@@ -1,123 +1,75 @@
-#---------------------          JATAP! by Liu,Yue       -----------------------#
-        ###############################################################
-        #      _____   ______   ________  ______   _______   __       #
-        #     /     | /      \ /        |/      \ /       \ /  |      #
-        #     $$$$$ |/$$$$$$  |$$$$$$$$//$$$$$$  |$$$$$$$  |$$ |      #
-        #        $$ |$$ |__$$ |   $$ |  $$ |__$$ |$$ |__$$ |$$ |      #
-        #    __  $$ |$$    $$ |   $$ |  $$    $$ |$$    $$/  $$|      #
-        #   /  | $$ |$$$$$$$$ |   $$ |  $$$$$$$$ |$$$$$$$/   $$/      #
-        #  $$ \__$$ |$$ |  $$ |   $$ |  $$ |  $$ |$$ |       __       #
-        #  $$    $$/ $$ |  $$ |   $$ |  $$ |  $$ |$$ |      /  |      #
-        #   $$$$$$/  $$/   $$/    $$/   $$/   $$/ $$/       $$/       #
-        #                                                             #
-        #        JATAP! - Just AnoTher ednA Pipeline! (Versin 0.2)    #
-        #            Author:        Liu, Yue                          #
-        #            E-mail:    liuyue9312@sjtu.edu.cn                #
-        #                         22, Jan, 2024                       #
-        ###############################################################
-#-----------------       Welcome to a Easier World       ----------------------#
-
 # ============================================================================ #
-#                           Mission information                                #
+#                 JATAP - Just AnoTher eDNA Pipeline (v1.0)                    #
 # ============================================================================ #
 
-# path or URL to sample sheet (TSV format, columns: sample, condition, ...)
-# samples: ./config/samples.csv
+# Sample metadata table (TSV)
+# Required columns: library_id, sample_id, cruise, category, is_aquaculture, primer, r1, r2
+samples_table: "config/samples.tsv"
 
-# path for generating results
-# !!!! DON'T FORGET "/" in the end !!!
-output_folder: results/
+# Output root directory (no trailing slash needed)
+output_folder: "results"
 
-# Choose the type of representative sequences
-# Available types are otu, zotu, asv
-rep_seq: zotu
-
-# PreCheck for DADA2?
-# Only works when rep_seq = asv
-# If set to true, do pre-check of sequences quality by DADA2
-# !!! NOTE: In a first run of DADA2 asv, set to true and looking at the 
-# resulting plot, 
-# Then adjust the `truncLen` in DADA2 section below 
-# and rerun with False
-# If in doubt, check https://benjjneb.github.io/dada2/tutorial.html#inspect-read-quality-profiles
-asv_pre_check: False
-
-#---------------------        Primers       ----------------------#
-# Mifish-U 
-F_ADAPTER: GTGTCGGTAAAACTCGTGCCAGC
-R_ADAPTER: CATAGTGGGGTATCTAATCCCAGTTTG
+# Primer sets referenced by the `primer` column in samples.tsv (5' -> 3')
+primers:
+  MiFish-U:
+    forward: "GTCGGTAAAACTCGTGCCAGC"
+    reverse: "CATAGTGGGGTATCTAATCCCAGTTTG"
+  MiFish-U2:
+    forward: "GCCGGTAAAACTCGTGCCAGC"
+    reverse: "CATAGTGGGGTATCTAATCCCAGTTTG"
+  MiFish-E:
+    forward: "GTTGGTAAATCTCGTGCCAGC"
+    reverse: "CATAGTGGGGTATCTAATCCTAGTTTG"
 
 # ============================================================================ #
-#                               General Setting                                #
+#                         1. Cutadapt Primer Trimming                          #
 # ============================================================================ #
-#---------------------      Wrapper Domain  ----------------------#
-#######         Set the domian for snake make wrappers     ########
-
-## Jihu gitlab, useful in China, 
-## Thanks to 恩喜玛生物@zhihu.com
-## https://zhuanlan.zhihu.com/p/629739120
-DOMAIN: "https://jihulab.com/BioQuest/snakemake-wrappers/raw/"  
-
-## or leave empty for original github repo
-## DOMAIN: ""
+cutadapt:
+  max_error_rate: 0.15
+  quality_cutoff: 20
+  min_length: 50
+  discard_untrimmed: true
+  threads: 4
 
 # ============================================================================ #
-#                                     Vsearch                                  #
+#                    2. VSEARCH UNOISE3 ZOTU Generation                        #
 # ============================================================================ #
-Vsearch:
-  #--------------  Quality filter, works for both OTU and ZOTU ---------------#
-  quality_filter:
-    # Discard reads with > E total expected errors for all 
-    # bases in the read after any truncation options have been applied.
-    # https://www.drive5.com/usearch/manual/exp_errs.html
-    # default: 0.5 (Torbjørn's VSEARCH pipeline)
-    fastq_maxee: 0.5
-    # Production length by mifish ~= 200
-    fastq_minlen: 175
-    fastq_maxlen: 225
-    # Maybe useless, some sequence have been removed by fastp
-    fastq_maxns: 0
-  derep_by_sample:
-    # To define wheather considering both strands for nucleotide data
-    # when clustering
-    # (https://forum.biobakery.org/t/specifying-strands-in-usearch-within-shortbred-quantify/2659/2)
-    # default: both
-    strand: both
-  derep_all:
-    # minimum abundance for output from dereplication
-    # default: 2 (Torbjørn's VSEARCH pipeline)
-    minuniquesize: 2
-    strand: both
-
-  #--------------  Quality filter, works for only for OTU -----------------#
-  pre_cluster:
-    # reject if identity lower, accepted values: 0-1.0, 
-    # default:0.98 
-    # Ref: Persinalbio Ltd.(http://www.personalbio.cn/) & Torbjørn's VSEARCH pipeline
-    # I think this one need NOT to be modified on any occasion
-    cluster_level: 0.98 
-    strand: both
-  cluster:
-    # reject if identity lower, accepted values: 0-1.0, 
-    # default:0.97 
-    # Ref: Persinalbio Ltd.(http://www.personalbio.cn/) & Torbjørn's VSEARCH pipeline
-    # This is the so called "similarity of OTUs" on certain conditions
-    # adjust to any value you want, 1 - 100% similarity OTUs
-    cluster_level: 0.97 
-    strand: both
+zotu:
+  # Paired-end merging (--fastq_mergepairs)
+  fastq_minovlen: 10
+  fastq_maxdiffs: 10
+  # Merged read quality filtering (--fastq_filter)
+  fastq_maxee: 1.0
+  fastq_minlen: 140
+  fastq_maxlen: 225
+  fastq_maxns: 0
+  # UNOISE3 denoising (--cluster_unoise)
+  unoise_minsize: 4
+  unoise_alpha: 2.0
+  # Abundance mapping (--usearch_global)
+  map_id: 0.97
+  threads: 4
 
 # ============================================================================ #
-#                                     DADA2                                    #
+#                   3. Decoupled Competitive Taxonomy                          #
 # ============================================================================ #
-DADA:
-  filter-trim:
-    # Set the number of kept bases in forward and reverse reads
-    truncLen: [175,175]
-    # Set the maximum expected errors tolerated in filtered reads
-    # defult: 2 for both foward and reverse
-    maxEE: 1
+taxonomy:
+  # External reference database contract directory containing:
+  #   - blast_db/combined_db  (FISH|<accession> and BG|<accession>)
+  #   - tax_metadata.tsv
+  #   - regional_checklist.tsv
+  #   - heterospecific.tsv    (optional)
+  refdb_dir: "refdb"
+  min_qcovs: 80.0
+  define_species_pident: 99.0
+  define_genus_pident: 95.0
+  evalue: 1e-5
+  max_target_seqs: 200
+  threads: 4
 
-
-
-# TODO: 引物在切除后还存在？？
-# TODO: Reference Chimera detection? 没有库怎么搞？
+# ============================================================================ #
+#                   4. Phylogeny for Index Bundle                              #
+# ============================================================================ #
+phylogeny:
+  enabled: true
+  threads: 4

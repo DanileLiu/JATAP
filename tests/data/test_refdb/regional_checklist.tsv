@@ -1,0 +1,10 @@
+species_id	in_china_coastal	salinity	depth_min	depth_max	genus_completeness
+SP001	1	marine;brackish	5	80	0.90
+SP002	1	marine	10	100	0.90
+SP003	1	marine	10	200	0.85
+SP004	0	marine	10	200	0.85
+SP005	1	marine	10	200	0.85
+SP006	1	marine	5	100	0.75
+SP007	1	marine	5	100	0.75
+SP008	0	freshwater	0	20	0.80
+SP009	0	marine	3	265	0.65

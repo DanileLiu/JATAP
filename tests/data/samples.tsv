@@ -1,0 +1,5 @@
+library_id	sample_id	cruise	category	is_aquaculture	primer	r1	r2
+LIB01	ST01	TEST2026	treatment	0	MiFish-U	tests/data/reads/LIB01_R1.fq.gz	tests/data/reads/LIB01_R2.fq.gz
+LIB02	ST01	TEST2026	treatment	0	MiFish-U	tests/data/reads/LIB02_R1.fq.gz	tests/data/reads/LIB02_R2.fq.gz
+LIB_POS	POS01	TEST2026	positive	0	MiFish-U	tests/data/reads/LIB_POS_R1.fq.gz	tests/data/reads/LIB_POS_R2.fq.gz
+LIB_NEG	NEG01	TEST2026	negative	0	MiFish-U	tests/data/reads/LIB_NEG_R1.fq.gz	tests/data/reads/LIB_NEG_R2.fq.gz

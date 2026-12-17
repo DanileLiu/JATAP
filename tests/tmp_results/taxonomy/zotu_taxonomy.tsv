@@ -1,0 +1,8 @@
+zotu_id	assignment_status	assigned_species	species_id	genus	family	species_complex	k_local	top_pident	top_bitscore	top_qcovs	delta_identity	checklist_status	salinity	depth_min	depth_max	genus_completeness	heterospecific_flag	tax_conf_score
+eac554951491c072451a9e138287b0d8	Exact_Single	Larimichthys crocea	SP001	Larimichthys	Sciaenidae	Larimichthys crocea	1	100.0	315.0	100.0	4.118	Native_Coastal	marine;brackish	5.0	80.0	0.9	0	0.98
+af67eea64290dbc2be5cbd3b100293ae	Exact_Single	Cyprinus carpio	SP008	Cyprinus	Cyprinidae	Cyprinus carpio	1	100.0	315.0	100.0	NA	Exogenous_Freshwater	freshwater	0.0	20.0	0.8	0	0.885
+4b0c1efa627f65c5849de68e4ed584a1	Off_Target_BG	BG:ACC_HUMAN	NA	NA	NA	NA	0	100.0	315.0	100.0	NA	Not_Applicable	NA	NA	NA	NA	0	0.0
+208c15aa0a1aed2b4b5dc2320a7a53ce	Resolved_by_Checklist	Pagrus major	SP003	Pagrus	Sparidae	Pagrus auratus;Pagrus major	1	100.0	315.0	100.0	0.0	Native_Coastal	marine	10.0	200.0	0.85	0	0.97
+eb93f50d574c8913ee0cb41d1c7fac57	Higher_Taxa	Larimichthys sp.	NA	Larimichthys	Sciaenidae	NA	0	96.341	270.0	96.0	NA	Not_Applicable	NA	NA	NA	0.9	0	0.4241
+821961330aca8a29396c6a347da9e10b	Exact_Single	Lutjanus kasmira	SP009	Lutjanus	Lutjanidae	Lutjanus kasmira	1	100.0	315.0	100.0	NA	Range_Shift_Alert	marine	3.0	265.0	0.65	0	0.885
+0a9f41bd14e716b617a0d82b5fa57876	Species_Complex	Sebastes koreanus;Sebastes schlegelii	SP007;SP006	Sebastes	Sebastidae	Sebastes koreanus;Sebastes schlegelii	2	100.0	315.0	100.0	0.0	Native_Coastal	marine	5.0	100.0	0.75	1	0.7013
